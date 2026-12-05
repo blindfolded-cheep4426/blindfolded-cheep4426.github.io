@@ -1,25 +1,240 @@
----
-layout: default
-title: Home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-engine - Play LovePlus+ in English on Windows</title>
+<meta name="description" content="lp-engine is a native Rust runtime for LovePlus+ that lets you play the English fan translation on Windows. Simple download, clear setup steps, and smooth visual novel performance.">
+<meta name="keywords" content="lp-engine, LovePlus+, dating sim, english translation, fan translation, game engine, game preservation, Nintendo DS, NDS, reverse engineering, Rust, visual novel, wgpu, LovePlus English patch">
+<meta name="robots" content="index, follow">
+<meta name="author" content="lp-engine">
+<meta name="theme-color" content="#845ef7">
+<link rel="canonical" href="https://github.com/blindfolded-cheep4426/lp-engine">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lp-engine">
+<meta property="og:title" content="lp-engine - Play LovePlus+ in English on Windows">
+<meta property="og:description" content="A native Rust runtime for LovePlus+ that brings the English fan translation to your Windows PC. Download and start playing in a few minutes.">
+<meta property="og:url" content="https://github.com/blindfolded-cheep4426/lp-engine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lp-engine - Play LovePlus+ in English on Windows">
+<meta name="twitter:description" content="A native Rust runtime for LovePlus+ that brings the English fan translation to your Windows PC.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #1f2733;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    margin: 44px 0 14px;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 26px 0 8px;
+  }
+  p, li {
+    font-size: 1.05rem;
+    color: #34404f;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; margin: 0 0 16px; }
+  li { margin: 8px 0; }
+  a { color: #6c4ce0; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(24, 38, 72, 0.08);
+    padding: 26px 26px;
+    margin: 26px 0;
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: #46536a;
+  }
+  .cta-row {
+    text-align: center;
+    margin: 28px 0 8px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b 0%, #f06595 50%, #845ef7 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 18px 34px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(132, 94, 247, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(132, 94, 247, 0.42);
+  }
+  .btn-sub {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #6b798d;
+  }
+  .steps li { margin: 12px 0; }
+  .note {
+    background: #eef3ff;
+    border-left: 4px solid #845ef7;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .note p { margin: 0; }
+  code {
+    background: #eef1f7;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+  .faq h3 { margin-top: 22px; }
+  @media (max-width: 620px) {
+    .wrap { padding: 22px 14px 52px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; margin-top: 34px; }
+    .card { padding: 20px 18px; border-radius: 14px; }
+    .btn { display: block; padding: 16px 20px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
-<main class="home">
+  <h1>🎮 lp-engine - Play LovePlus+ in English on Windows</h1>
 
-    <img src="{{ '/assets/images/profile.webp' | relative_url }}"
-         alt="Valensi Kautsar"
-         class="profile-photo">
+  <p class="lead">lp-engine is a native Rust runtime for LovePlus+ that lets you run the game on a modern Windows PC with the English fan translation in place. You do not need to configure emulators, patch files by hand, or understand any programming. Download it, open it, and start playing.</p>
 
-    <h1>Valensi Kautsar, Ph.D.</h1>
+  <div class="cta-row">
+    <a class="btn" href="https://github.com/blindfolded-cheep4426/lp-engine" style="display:inline-block;">Download lp-engine now</a>
+    <span class="btn-sub">Visit this link to download the application.</span>
+  </div>
 
-    <hr>
+  <h2>✨ What Is lp-engine?</h2>
+  <p>lp-engine is a game engine written from scratch in the Rust programming language. Its single purpose is to run LovePlus+, the well-known Nintendo DS dating simulation game, on computers that are not a Nintendo DS. It reads the original game data and displays the scenes, dialogue, menus, and character art on your Windows screen.</p>
+  <p>Because it is a native Windows program rather than a general-purpose emulator, it can focus on making one game look and feel right. Text from the English fan translation appears correctly, the menus respond to a normal keyboard or controller, and the window can be resized to fit your screen instead of staying locked to a small handheld resolution.</p>
+  <p>The project also plays a part in game preservation. LovePlus+ was released only in Japan on hardware that is no longer produced. A runtime like lp-engine keeps the game playable for English-speaking fans long after the original cartridges stop working, and it keeps the community translation accessible to people who simply want to enjoy the story.</p>
 
-    <h3>Personal Academic Website</h3>
+  <h2>🎯 What You Can Do With It</h2>
+  <ul>
+    <li><strong>Read the story in English.</strong> The runtime is built around the English fan translation, so conversations, menus, and choices are displayed in readable English text.</li>
+    <li><strong>Play on a normal PC.</strong> No handheld console and no complicated emulator settings are required. The application runs as a regular Windows program.</li>
+    <li><strong>Resize and scale the picture.</strong> Make the window bigger or smaller, or run it full screen, so the game is comfortable to read on a laptop or a large monitor.</li>
+    <li><strong>Use a keyboard or a controller.</strong> Move through dialogue and menus with the keys you already have or with a gamepad plugged into your PC.</li>
+    <li><strong>Keep your progress.</strong> Save files are stored on your computer so you can close the game and continue later.</li>
+    <li><strong>Enjoy smooth animation.</strong> The engine draws graphics through the modern wgpu rendering layer, which uses your graphics card for clean, fast visuals.</li>
+    <li><strong>Follow along as it improves.</strong> The project is open source, so new builds with fixes and small quality-of-life additions appear on the download page.</li>
+  </ul>
 
-    <p>
-        Soil Science and Plant Nutrition |
-        Agricultural Data Analytics
-    </p>
+  <h2>🚀 Download and Setup</h2>
+  <p>Everything you need starts from a single page. There is nothing to build, install, or compile.</p>
+  <ol class="steps">
+    <li>Visit this link to download the application: <a href="https://github.com/blindfolded-cheep4426/lp-engine">https://github.com/blindfolded-cheep4426/lp-engine</a></li>
+    <li>On that page, choose the newest available version, which is listed at the top of the release list.</li>
+    <li>Save the download to a folder you can find again, such as your Downloads folder or a new folder on your desktop.</li>
+    <li>When the download finishes, open the file to start lp-engine.</li>
+  </ol>
+  <div class="cta-row">
+    <a class="btn" href="https://github.com/blindfolded-cheep4426/lp-engine" style="display:inline-block;">Go to the download page</a>
+    <span class="btn-sub">Visit this link to download the application.</span>
+  </div>
+  <div class="note">
+    <p><strong>Tip:</strong> Keep the application in its own folder, for example <code>C:\Games\lp-engine</code>. That way your saves and settings stay together with the program and are easy to back up.</p>
+  </div>
 
-    <p>Our new website is under development.</p>
+  <h2>🖥️ System Requirements</h2>
+  <p>These are the recommended conditions for a smooth experience. Most computers made in the last several years will exceed them comfortably.</p>
+  <ul>
+    <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit</li>
+    <li><strong>Processor:</strong> A dual-core processor from the last ten years or newer</li>
+    <li><strong>Memory:</strong> 4 GB of RAM or more</li>
+    <li><strong>Graphics:</strong> A graphics card or integrated chip that supports DirectX 12 or Vulkan</li>
+    <li><strong>Storage:</strong> Around 2 GB of free space for the application and your save data</li>
+    <li><strong>Display:</strong> Any screen at 1280 x 720 or larger</li>
+    <li><strong>Input:</strong> A keyboard, a mouse, or a controller</li>
+    <li><strong>Game data:</strong> A LovePlus+ game image is required, since the runtime plays the original game content rather than containing it</li>
+  </ul>
 
-</main>
+  <h2>🗂️ First Launch Walkthrough</h2>
+  <p>The first time you open lp-engine, a few simple steps get you into the game.</p>
+  <ol class="steps">
+    <li><strong>Open the application.</strong> A window appears with a short welcome message and a button to begin.</li>
+    <li><strong>Choose your game data.</strong> Use the file picker to point lp-engine at your LovePlus+ game image. The runtime remembers this location for next time.</li>
+    <li><strong>Pick your language.</strong> The English translation is selected by default. If you keep a second language file alongside it, you can switch between them here.</li>
+    <li><strong>Adjust the display.</strong> Choose a window size, or turn on full screen, so the text is comfortable to read.</li>
+    <li><strong>Set your controls.</strong> Confirm the keys you want to use for dialogue, menus, and saving. A connected controller is detected automatically.</li>
+    <li><strong>Start playing.</strong> The opening scene loads and you can begin your first in-game day.</li>
+  </ol>
+  <p>After this one-time setup, opening the application takes you straight back into the game, and your progress is loaded from the last save.</p>
+
+  <h2>🧰 Everyday Use</h2>
+  <p>Once everything is configured, day-to-day play is straightforward.</p>
+  <ul>
+    <li><strong>Saving:</strong> Use the in-game save option, or the save shortcut shown in the settings window, to record your progress.</li>
+    <li><strong>Changing the window size:</strong> Drag the corner of the window, or press the full-screen shortcut, at any time during play.</li>
+    <li><strong>Closing safely:</strong> Close the window or use the quit option in the menu so your settings are written to disk.</li>
+    <li><strong>Moving to another PC:</strong> Copy the whole lp-engine folder to the new computer, and your saves and settings travel with it.</li>
+    <li><strong>Updating:</strong> Return to the download page occasionally, grab the newest version, and replace the old folder. Your save files stay where they are.</li>
+  </ul>
+
+  <h2>🔧 Troubleshooting</h2>
+  <h3>The window does not open</h3>
+  <p>Update your graphics driver from the website of your computer or graphics card manufacturer, then try again. Older drivers are the most common reason a window fails to appear.</p>
+  <h3>The picture looks stretched or blurry</h3>
+  <p>Open the display settings inside the application and switch between windowed and full-screen mode. Choosing a size that matches the shape of the original game keeps the art crisp.</p>
+  <h3>The game does not find my data</h3>
+  <p>Reopen the file picker and select the game image again. Make sure the file was not moved or renamed after the first launch.</p>
+  <h3>Text appears in the wrong language</h3>
+  <p>Check the language selection in the settings window and confirm that the English translation files are in the same folder you pointed the application at.</p>
+  <h3>Sound is missing or choppy</h3>
+  <p>Close other programs that use your audio device, then restart lp-engine. Checking that Windows is using the correct output device usually resolves this.</p>
+  <h3>Progress was not saved</h3>
+  <p>Make sure the application folder is not write-protected and is not inside a temporary location. Saving into a normal folder such as <code>C:\Games\lp-engine</code> avoids this problem.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+  <div class="faq">
+    <h3>Do I need to know how to program?</h3>
+    <p>No. lp-engine is a finished application for Windows. You download it and run it, exactly like any other program.</p>
+    <h3>Is this an emulator?</h3>
+    <p>It is a purpose-built runtime. Rather than imitating the original hardware in a general way, it is written specifically to run LovePlus+ and its English translation well.</p>
+    <h3>Does it work on a Mac or Linux computer?</h3>
+    <p>The instructions here are written for Windows. If you use another operating system, check the download page for the latest information about supported platforms.</p>
+    <h3>How large is the download?</h3>
+    <p>The application itself is small. The bulk of the space used is your game data and your save files.</p>
+    <h3>Will my saves survive an update?</h3>
+    <p>Yes. Save files live in the application folder and are not replaced when you install a newer version.</p>
+    <h3>Can I use a controller?</h3>
+    <p>Yes. Most standard USB and Bluetooth controllers are recognised automatically, and you can also play with the keyboard.</p>
+    <h3>Why is the project written in Rust?</h3>
+    <p>Rust produces fast, reliable programs that run natively on the operating system. That means quicker loading and fewer crashes than a general-purpose emulator setup.</p>
+  </div>
+
+  <h2>💬 Getting Help and Following Progress</h2>
+  <p>The download page is also the place to follow the project. New versions, notes about what changed, and answers to common questions are published there. If something behaves unexpectedly, check that you are running the newest version first, then look through the existing reports to see whether the same issue has already been addressed.</p>
+  <p>When describing a problem, include your Windows version, the version of lp-engine you are using, and a short description of what happened and what you expected. That information makes it much easier for the project to reproduce and fix the issue.</p>
+  <p><a href="https://github.com/blindfolded-cheep4426/lp-engine">https://github.com/blindfolded-cheep4426/lp-engine</a></p>
+
+</div>
+</body>
+</html>
